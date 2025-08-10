@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+<h2>Add Student</h2>
+
+<form th:action="@{/save}" th:object="${student}" method="post">
+<input type="hidden" th:field="*{id}"/> <!-- This is important for UPDATE -->
+<p>
+Name : <input type="text" th:field="*{name}" />
+<span th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+</p>
+
+<p>
+Age: <input type="number" th:field="*{age}" />
+<span th:if="${#fields.hasErrors('age')}" th:errors="*{age}"></span>
+</p>
+
+<p>
+Dept : <input type="text" th:field="*{department}" />
+<span th:if="${#fields.hasErrors('department')}" th:errors="*{department}"></span>
+</p>
+<button type="submit">Submit</button>
+</form>
+
+</body>
+</html>
